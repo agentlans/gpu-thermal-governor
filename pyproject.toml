@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-thermal-governor"
+dynamic = ["version"]
+description = "PID thermal governor for NVIDIA GPUs that throttles workloads via sleep, with a relay autotuner."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Alan Tseng", email = "langesant@outlook.com" }]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["gpu", "nvidia", "thermal", "pid", "pytorch", "nvml", "throttling"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: System :: Hardware",
+    "Typing :: Typed",
+]
+dependencies = ["nvidia-ml-py>=12.0"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0"]
+dev = ["pytest>=7.4", "ruff>=0.5", "mypy>=1.8", "build>=1.0"]
+
+[project.scripts]
+gpu-thermal-autotune = "gpu_thermal_governor.cli:main"
+
+[project.urls]
+Repository = "https://github.com/agentlans/gpu-thermal-governor"
+
+[tool.setuptools.dynamic]
+version = { attr = "gpu_thermal_governor._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gpu_thermal_governor = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pynvml", "torch"]
+ignore_missing_imports = true
