@@ -25,11 +25,11 @@ Consumer NVIDIA drivers do not allow software fan control via NVML, meaning trad
 Requires **Python 3.9+** and an NVIDIA driver with NVML support on Linux or Windows.
 
 ```bash
-# Core controller only (depends on nvidia-ml-py)
-pip install gpu-thermal-governor
-
 # Complete installation with PyTorch support for the autotuner
 pip install "gpu-thermal-governor[torch]"
+
+# Core controller only (depends on nvidia-ml-py)
+pip install gpu-thermal-governor
 ```
 
 For editable local development:
@@ -66,7 +66,7 @@ from gpu_thermal_governor import GPUController
 with GPUController(device_index=0, verbose=True, kp=0.0109, ki=0.0073, kd=0.0041) as gpu:
     for step in range(10_000):
         # ... your training or simulation step ...
-        gpu.step(threshold=65.0, grace_period=5.0)
+        gpu.step(threshold=65.0, grace_period=5.0) # or gpu.step() is enough
 ```
 
 Check out [`examples/train_loop.py`](examples/train_loop.py) for a complete working example.
